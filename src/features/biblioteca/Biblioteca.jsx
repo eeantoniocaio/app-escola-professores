@@ -47,14 +47,21 @@ function generateCodeSequence(initialCode, quantity) {
   return result;
 }
 
-function suggestNextCode(existingList) {
-  if (!existingList || existingList.length === 0) {
-    return 'BIB-000001';
-  }
-  const lastCode = existingList[existingList.length - 1]?.codigo_exemplar;
+function suggestNextCode(lastCode) {
   if (!lastCode) return 'BIB-000001';
   const seq = generateCodeSequence(lastCode, 2);
   return seq.length > 1 ? seq[1] : 'BIB-000001';
+}
+
+// Busca o maior código de exemplar cadastrado em todo o acervo (códigos são únicos globalmente)
+async function fetchLastExemplarCode() {
+  const { data, error } = await supabase
+    .from('exemplares_livros')
+    .select('codigo_exemplar')
+    .order('codigo_exemplar', { ascending: false })
+    .limit(1);
+  if (error) throw error;
+  return data?.[0]?.codigo_exemplar || null;
 }
 
 export default function Biblioteca() {
@@ -516,7 +523,13 @@ export default function Biblioteca() {
       if (error) throw error;
       if (data) {
         setExemplares(data);
-        setBatchInitialCode(suggestNextCode(data));
+        let lastCode = data[data.length - 1]?.codigo_exemplar || null;
+        try {
+          lastCode = (await fetchLastExemplarCode()) || lastCode;
+        } catch (lastErr) {
+          console.error('Erro ao buscar último código do acervo:', lastErr);
+        }
+        setBatchInitialCode(suggestNextCode(lastCode));
       }
     } catch (err) {
       console.error('Erro ao carregar exemplares:', err);
@@ -529,6 +542,7 @@ export default function Biblioteca() {
   const openExemplaresModal = (book) => {
     setSelectedBookForExemplares(book);
     setNewExemplarCode('');
+    setBatchInitialCode('');
     setBatchSuccessData(null);
     fetchExemplaresForBook(book.id);
   };
