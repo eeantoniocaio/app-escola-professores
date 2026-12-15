@@ -41,3 +41,6 @@ build/
 # Supabase
 supabase/.temp/
 
+
+# Configuração local de agentes de IA (pode conter chaves)
+.agents/
