@@ -1,4 +1,4 @@
-// projetoCapaColors.js - Módulo Projetos da Escola (Sprint P2.2)
+// projetoCapaColors.js - Módulo Projetos da Escola (Sprint P2.2 & P2.2.1)
 
 export const PROJECT_CAPA_FAMILIES = [
   {
@@ -88,10 +88,18 @@ export const DEFAULT_CAPA_COLOR = '#2563EB';
 export const VALID_CAPA_COLORS = PROJECT_CAPA_FAMILIES.flatMap(f => f.cores);
 export const VALID_CAPA_HEX_SET = new Set(VALID_CAPA_COLORS.map(c => c.hex.toLowerCase()));
 
-export function getProjectCapaColor(capaValue) {
-  if (!capaValue) return DEFAULT_CAPA_COLOR;
+/**
+ * Resolver a cor da capa de um projeto.
+ * Prioridade:
+ * 1. cor_capa (novo campo oficial)
+ * 2. capa_url (para migração/compatibilidade caso contenha hex)
+ * 3. DEFAULT_CAPA_COLOR (se nulo/indefinido)
+ */
+export function getProjectCapaColor(corCapa, fallbackCapaUrl = null) {
+  const valueToResolve = corCapa || fallbackCapaUrl;
+  if (!valueToResolve) return DEFAULT_CAPA_COLOR;
 
-  const val = String(capaValue).trim();
+  const val = String(valueToResolve).trim();
   
   // Se for código Hexadecimal direto (#RRGGBB)
   if (val.startsWith('#')) {
@@ -99,7 +107,7 @@ export function getProjectCapaColor(capaValue) {
     return found ? found.hex : DEFAULT_CAPA_COLOR;
   }
 
-  // Se for ID (ex: "blue", "verde", "blue", "slate")
+  // Se for ID (ex: "azul", "verde", "slate")
   const foundById = VALID_CAPA_COLORS.find(c => c.id.toLowerCase() === val.toLowerCase());
   if (foundById) return foundById.hex;
 

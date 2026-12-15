@@ -63,6 +63,7 @@ export default function ProjetoDetalhe() {
           descricao,
           objetivo,
           local,
+          cor_capa,
           capa_url,
           ativo,
           created_at,
@@ -262,7 +263,7 @@ export default function ProjetoDetalhe() {
       <div className="projetos-detalhe-card">
         <div
           className="projetos-detalhe-banner-block"
-          style={{ backgroundColor: getProjectCapaColor(projeto.capa_url) }}
+          style={{ backgroundColor: getProjectCapaColor(projeto.cor_capa, projeto.capa_url) }}
         >
           <FolderKanban size={56} color="rgba(255, 255, 255, 0.85)" />
         </div>

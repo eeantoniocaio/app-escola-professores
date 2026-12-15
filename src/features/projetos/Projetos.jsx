@@ -58,6 +58,7 @@ export default function Projetos() {
           descricao,
           objetivo,
           local,
+          cor_capa,
           capa_url,
           ativo,
           created_at,
@@ -208,7 +209,7 @@ export default function Projetos() {
               >
                 <div
                   className="projeto-card-cover-banner"
-                  style={{ backgroundColor: getProjectCapaColor(projeto.capa_url) }}
+                  style={{ backgroundColor: getProjectCapaColor(projeto.cor_capa, projeto.capa_url) }}
                 >
                   <FolderKanban size={44} color="rgba(255, 255, 255, 0.85)" />
                 </div>

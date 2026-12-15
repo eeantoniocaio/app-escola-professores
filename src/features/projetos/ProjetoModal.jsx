@@ -23,7 +23,7 @@ export default function ProjetoModal({ isOpen, onClose, onSuccess, projetoToEdit
   useEffect(() => {
     if (projetoToEdit) {
       setNome(projetoToEdit.nome || '');
-      setSelectedColor(getProjectCapaColor(projetoToEdit.capa_url));
+      setSelectedColor(getProjectCapaColor(projetoToEdit.cor_capa, projetoToEdit.capa_url));
       setAtivo(projetoToEdit.ativo !== false);
     } else {
       setNome('');
@@ -57,7 +57,7 @@ export default function ProjetoModal({ isOpen, onClose, onSuccess, projetoToEdit
     try {
       const payload = {
         nome: cleanNome,
-        capa_url: colorToSave,
+        cor_capa: colorToSave,
         ativo: Boolean(ativo),
         updated_at: new Date().toISOString()
       };
